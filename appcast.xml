@@ -3,12 +3,12 @@
   <channel>
     <title>Agito for Mac</title>
     <item>
-      <title>Agito 1.6 (202611280911)</title>
-      <pubDate>Sat, 28 Nov 2026 01:40:07 +0000</pubDate>
-      <sparkle:version>202611280911</sparkle:version>
+      <title>Agito 1.6 (202612040037)</title>
+      <pubDate>Thu, 03 Dec 2026 17:25:06 +0000</pubDate>
+      <sparkle:version>202612040037</sparkle:version>
       <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v1.6-202611280911/Agito-1.6-202611280911.dmg" type="application/octet-stream" sparkle:edSignature="CaaC+FQkIG3M5y2gxAGXdp4hpTsMzAO44fRmcGEiapY9kYER++Wjjx3OrWANdLNOcI1caw8bK7KIoWY6Ouc6BA==" length="96444265"/>
+      <enclosure url="https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v1.6-202612040037/Agito-1.6-202612040037.dmg" type="application/octet-stream" sparkle:edSignature="3bAKTkJas8JmtK/MCI5TJZqIA50RXv/ZRS+scURX1BXEMjgnRXx4WiMgLfPt/adlmfpYvfNpxsiLf9FFKz6GBg==" length="102875301"/>
     </item>
   </channel>
 </rss>
