@@ -1,27 +1,27 @@
 class AgitoRelay < Formula
   desc "Sends coding agent status from Herdr and tmux to Agito push notifications"
   homepage "https://getagito.dev"
-  version "0.10.43"
+  version "0.11.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.10.43/agito-relay-0.10.43-aarch64-apple-darwin.tar.gz"
-      sha256 "8c0a3d3c6d01f091b3307b400deaee0df7a2023262af2345fad16b177edf2a26"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-aarch64-apple-darwin.tar.gz"
+      sha256 "5f4bbd9bc01a5e956e2e22d8730ea1f96e9c216e645c17213e8292a5907d48c4"
     end
     on_intel do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.10.43/agito-relay-0.10.43-x86_64-apple-darwin.tar.gz"
-      sha256 "45be9424f0f0f1662547ce99fa92f68a0ff373586d384aa71fd923a144a5cea0"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-x86_64-apple-darwin.tar.gz"
+      sha256 "3814f5ca6c96e0a5571b69ae4ad0ffc0e2da2c38803facb2bec390f0a086fd95"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.10.43/agito-relay-0.10.43-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "b51636fed12b515369957cbe58cd8a94893023059f46968e19a2291630444a03"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "0276d61953f5cb236c3e06d28b4539d90745f28a09a6061fe449cf1a9c76ed44"
     end
     on_intel do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.10.43/agito-relay-0.10.43-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "057e4d170ab76625b0143864264aafd5bcd293ae88bbbb263f345e49a545874c"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "30bd5ba75d1b2a6e311f3a74b7c8a94ab906d2b7755f00b2d5321f96ae45c4a4"
     end
   end
 
