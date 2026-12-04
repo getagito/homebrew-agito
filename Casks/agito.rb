@@ -1,6 +1,6 @@
 cask "agito" do
-  version "1.6,202612040037"
-  sha256 "c0efe8a8eb892e336bf9a3f18e0fb84a7867c693813e7ca4a6e3864b5883d915"
+  version "1.6,202612041316"
+  sha256 "02055fc3fb2fe6c43cfe02f0e07fc4d69105603d4823f757a189a4481370d6b5"
 
   url "https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v#{version.csv.first}-#{version.csv.second}/Agito-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Agito"
