@@ -1,27 +1,27 @@
 class AgitoRelay < Formula
   desc "Sends coding agent status from Herdr and tmux to Agito push notifications"
   homepage "https://getagito.dev"
-  version "0.11.0"
+  version "0.11.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-aarch64-apple-darwin.tar.gz"
-      sha256 "5f4bbd9bc01a5e956e2e22d8730ea1f96e9c216e645c17213e8292a5907d48c4"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.1/agito-relay-0.11.1-aarch64-apple-darwin.tar.gz"
+      sha256 "97d1cc9146480f491fdd5bc792f4dbc91d264a955d2c2599817b4ae1f9561436"
     end
     on_intel do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-x86_64-apple-darwin.tar.gz"
-      sha256 "3814f5ca6c96e0a5571b69ae4ad0ffc0e2da2c38803facb2bec390f0a086fd95"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.1/agito-relay-0.11.1-x86_64-apple-darwin.tar.gz"
+      sha256 "eab8506a80cff9d3c1a4e5a7aa3e9e8d0032132f16c7fbafb3f78a62c56c1a61"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "0276d61953f5cb236c3e06d28b4539d90745f28a09a6061fe449cf1a9c76ed44"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.1/agito-relay-0.11.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "7ed20ccf3d45dd3823bd4f7525f8e1d7f41ab39e8836760308fc354f5d3bf250"
     end
     on_intel do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.0/agito-relay-0.11.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "30bd5ba75d1b2a6e311f3a74b7c8a94ab906d2b7755f00b2d5321f96ae45c4a4"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-relay-v0.11.1/agito-relay-0.11.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "1e2513a0e1f1994cd576e6b656bd445b364f119f77a4a79ff629ab66829c117b"
     end
   end
 
