@@ -1,12 +1,14 @@
 #!/bin/sh
-# Install or update agito-relay without Homebrew.
+# Install or update agito without Homebrew.
 #
 #   curl -fsSL https://raw.githubusercontent.com/getagito/homebrew-agito/main/install.sh | sh
 #
-# - Installs to ~/.local/bin/agito-relay (no sudo).
-# - Linux: systemd user service. macOS: LaunchAgent.
+# - Installs to ~/.local/bin/agito (no sudo); the old agito-relay binary is removed.
+# - Linux: systemd user service (unit name stays agito-relay.service). macOS: LaunchAgent
+#   dev.agito.relay (same label; ExecStart now runs `agito serve`).
 # - Safe to run again: restarts the service, and updates when a newer release exists.
-# - If Homebrew already manages agito-relay, it only prints the Homebrew command.
+# - If Homebrew already manages agito or the old agito-relay formula, it only prints
+#   the Homebrew command.
 set -eu
 
 REPO="getagito/homebrew-agito"
@@ -16,7 +18,7 @@ SHARE_DIR="$HOME/.local/share/agito"
 LABEL="dev.agito.relay"
 
 say() { printf '==> %s\n' "$*"; }
-fail() { printf 'agito-relay install: %s\n' "$*" >&2; exit 1; }
+fail() { printf 'agito install: %s\n' "$*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || fail "$1 is required"; }
 
 os=$(uname -s)
@@ -33,9 +35,14 @@ case "$arch" in
 esac
 target="$arch_target-$os_target"
 
+if command -v brew >/dev/null 2>&1 && brew list agito >/dev/null 2>&1; then
+  say "agito is managed by Homebrew on this machine."
+  printf '    Update it with: brew upgrade agito && brew services restart agito\n'
+  exit 0
+fi
 if command -v brew >/dev/null 2>&1 && brew list agito-relay >/dev/null 2>&1; then
-  say "agito-relay is managed by Homebrew on this machine."
-  printf '    Update it with: brew upgrade agito-relay && brew services restart agito-relay\n'
+  say "This machine has the old agito-relay formula installed via Homebrew."
+  printf '    Migrate with: brew uninstall agito-relay && brew install %s/agito && brew services start agito\n' "$REPO"
   exit 0
 fi
 
@@ -49,24 +56,24 @@ else
   fail "shasum or sha256sum is required"
 fi
 
-tmp=$(mktemp -d 2>/dev/null || mktemp -d -t agito-relay)
+tmp=$(mktemp -d 2>/dev/null || mktemp -d -t agito)
 trap 'rm -rf "$tmp"' EXIT
 
 curl -fsSL "$BASE/SHA256SUMS" -o "$tmp/SHA256SUMS" || fail "could not download the release checksums"
-line=$(grep " agito-relay-.*-$target\.tar\.gz\$" "$tmp/SHA256SUMS" | head -n 1 || true)
+line=$(grep " agito-.*-$target\.tar\.gz\$" "$tmp/SHA256SUMS" | head -n 1 || true)
 [ -n "$line" ] || fail "no release package for $target"
 expected=$(printf '%s\n' "$line" | awk '{print $1}')
 file=$(printf '%s\n' "$line" | awk '{print $2}')
-version=$(printf '%s\n' "$file" | sed -e 's/^agito-relay-//' -e "s/-$target\\.tar\\.gz\$//")
+version=$(printf '%s\n' "$file" | sed -e 's/^agito-//' -e "s/-$target\\.tar\\.gz\$//")
 
 installed=""
-if [ -x "$BIN_DIR/agito-relay" ]; then
-  installed=$("$BIN_DIR/agito-relay" --version 2>/dev/null | awk '{print $2}' || true)
+if [ -x "$BIN_DIR/agito" ]; then
+  installed=$("$BIN_DIR/agito" version 2>/dev/null | awk '{print $NF}' || true)
 fi
 
-say "$os $arch · agito-relay $version"
+say "$os $arch · agito $version"
 if [ "$installed" = "$version" ]; then
-  say "agito-relay $version is already installed"
+  say "agito $version is already installed"
 else
   say "Downloading $file"
   curl -fsSL "$BASE/$file" -o "$tmp/$file" || fail "could not download $file"
@@ -76,11 +83,11 @@ else
   # GNU tar warns about macOS extended headers in older packages; only show tar output when it fails.
   tar -xzf "$tmp/$file" -C "$tmp/package" 2>"$tmp/tar.log" || { cat "$tmp/tar.log" >&2; fail "could not unpack $file"; }
   # Replace atomically so a running relay keeps its old inode until the restart below.
-  cp "$tmp/package/agito-relay" "$BIN_DIR/.agito-relay.new"
-  chmod 0755 "$BIN_DIR/.agito-relay.new"
-  mv -f "$BIN_DIR/.agito-relay.new" "$BIN_DIR/agito-relay"
+  cp "$tmp/package/agito" "$BIN_DIR/.agito.new"
+  chmod 0755 "$BIN_DIR/.agito.new"
+  mv -f "$BIN_DIR/.agito.new" "$BIN_DIR/agito"
   # macOS packages include agito-simbridge (the iOS Simulator service). The Agito app
-  # looks for it on PATH and then in ~/.local/bin, next to agito-relay.
+  # looks for it on PATH and then in ~/.local/bin, next to agito.
   if [ -f "$tmp/package/agito-simbridge" ]; then
     cp "$tmp/package/agito-simbridge" "$BIN_DIR/.agito-simbridge.new"
     chmod 0755 "$BIN_DIR/.agito-simbridge.new"
@@ -88,7 +95,13 @@ else
     say "Installed $BIN_DIR/agito-simbridge"
   fi
   cp "$tmp/package/claude-hooks.json" "$tmp/package/merge-claude-hooks.mjs" "$SHARE_DIR/"
-  say "Installed $BIN_DIR/agito-relay"
+  say "Installed $BIN_DIR/agito"
+fi
+
+# agito-relay → agito：旧二进制删掉，服务马上重写成 `agito serve`（label / unit 名不变）。
+if [ -x "$BIN_DIR/agito-relay" ]; then
+  rm -f "$BIN_DIR/agito-relay"
+  say "Removed the old $BIN_DIR/agito-relay"
 fi
 
 if [ "$os" = Linux ]; then
@@ -105,7 +118,7 @@ Wants=network-online.target
 Type=simple
 Environment=RUST_LOG=warn
 EnvironmentFile=-%h/.config/agito/relay.env
-ExecStart=$BIN_DIR/agito-relay
+ExecStart=$BIN_DIR/agito serve
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGINT
@@ -122,7 +135,7 @@ EOF
   user=$(id -un)
   linger=$(loginctl show-user "$user" -p Linger 2>/dev/null | sed 's/^Linger=//' || true)
   if [ "$linger" != yes ]; then
-    printf 'Keep agito-relay running after you log out of SSH?\n'
+    printf 'Keep agito running after you log out of SSH?\n'
     printf 'This runs: loginctl enable-linger %s  [y/N] ' "$user"
     answer=""
     # curl | sh uses stdin for the script itself, so read the answer from the terminal.
@@ -151,7 +164,7 @@ else
 <plist version="1.0">
 <dict>
   <key>Label</key><string>$LABEL</string>
-  <key>ProgramArguments</key><array><string>$BIN_DIR/agito-relay</string></array>
+  <key>ProgramArguments</key><array><string>$BIN_DIR/agito</string><string>serve</string></array>
   <key>EnvironmentVariables</key>
   <dict>
     <key>HOME</key><string>$HOME</string>
@@ -161,6 +174,7 @@ else
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>5</integer>
+  <key>ProcessType</key><string>Interactive</string>
   <key>StandardErrorPath</key><string>$HOME/Library/Logs/agito-relay.log</string>
 </dict>
 </plist>
@@ -181,11 +195,11 @@ fi
 
 attempt=0
 while [ "$attempt" -lt 10 ]; do
-  if printf '{"method":"info"}\n' | "$BIN_DIR/agito-relay" rpc >/dev/null 2>&1; then
-    printf '✓ agito-relay %s is running. Return to Agito › Settings › Notifications.\n' "$version"
+  if printf '{"method":"info"}\n' | "$BIN_DIR/agito" rpc >/dev/null 2>&1; then
+    printf '✓ agito %s is running. Return to Agito › Settings › Notifications.\n' "$version"
     exit 0
   fi
   attempt=$((attempt + 1))
   sleep 1
 done
-fail "agito-relay did not start. Check the log: $log_hint"
+fail "agito did not start. Check the log: $log_hint"
