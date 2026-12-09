@@ -3,22 +3,13 @@
   <channel>
     <title>Agito for Mac</title>
     <item>
-      <title>Agito 1.7 (202612090046)</title>
-      <pubDate>Tue, 08 Dec 2026 16:59:59 +0000</pubDate>
-      <sparkle:version>202612090046</sparkle:version>
+      <title>Agito 1.7 (202612092048)</title>
+      <pubDate>Wed, 09 Dec 2026 12:59:40 +0000</pubDate>
+      <sparkle:version>202612092048</sparkle:version>
       <sparkle:shortVersionString>1.7</sparkle:shortVersionString>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v1.7-202612090046/Agito-1.7-202612090046-arm64.dmg" type="application/octet-stream" sparkle:edSignature="hrlNVfwmoR8TrxBnYUZMHbCMrV32P96QP+WtM02W4EZOdWBoCLjldomdPKf6F4+ozh/+FKGEZq/RIzJN0MmCCw==" length="53655329"/>
-    </item>
-    <item>
-      <title>Agito 1.7 (202612090046)</title>
-      <pubDate>Tue, 08 Dec 2026 16:59:59 +0000</pubDate>
-      <sparkle:version>202612090046</sparkle:version>
-      <sparkle:shortVersionString>1.7</sparkle:shortVersionString>
-      <sparkle:hardwareRequirements>x86_64</sparkle:hardwareRequirements>
-      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v1.7-202612090046/Agito-1.7-202612090046-x86_64.dmg" type="application/octet-stream" sparkle:edSignature="CHFTbzXaG8b9XoTGytO/83+sjlFYng6dsILTTKDWU2FX10pieuvQ3qIbZWTcspIzZBkVNTGEspjIYyyVzlNhBA==" length="57167382"/>
+      <enclosure url="https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v1.7-202612092048/Agito-1.7-202612092048-arm64.dmg" type="application/octet-stream" sparkle:edSignature="N8se7WYluB0En82rkYDfBruwTqaD6hhuAvbFD6zLam8F5FUTXNkvzmQSbfunQYisVihoOV5VPzbsm0JGTlGhCg==" length="58915249"/>
     </item>
   </channel>
 </rss>

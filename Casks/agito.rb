@@ -1,14 +1,15 @@
 cask "agito" do
-  version "1.7,202612090046"
-  sha256 arm: "cec397e9fc31b2e944825963a3e241a76c8ba0de38a21d9e9203427ae4e3814f", intel: "5c1e9229997f531fc1977696afd08aebf2641ef65af4963cd3a842e9514ecd53"
+  version "1.7,202612092048"
+  sha256 "a52c9fbe55ef27f586b9a359461dfe11e2a34da5a3cc18b15eff7de13d31c4dd"
 
-  arch arm: "arm64", intel: "x86_64"
-  url "https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v#{version.csv.first}-#{version.csv.second}/Agito-#{version.csv.first}-#{version.csv.second}-#{arch}.dmg"
+  url "https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v#{version.csv.first}-#{version.csv.second}/Agito-#{version.csv.first}-#{version.csv.second}-arm64.dmg"
   name "Agito"
   desc "SSH terminal for AI coding agents on herdr and tmux"
   homepage "https://getagito.dev"
 
+  auto_updates true
   depends_on macos: :sequoia
+  depends_on arch: :arm64
 
   app "Agito.app"
 
