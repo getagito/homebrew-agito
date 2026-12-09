@@ -1,27 +1,27 @@
 class Agito < Formula
   desc "Sends coding agent status from Herdr and tmux to Agito push notifications"
   homepage "https://getagito.dev"
-  version "0.13.0"
+  version "0.13.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.0/agito-0.13.0-aarch64-apple-darwin.tar.gz"
-      sha256 "782f2b2ccc97b227abe25fe5dbbbfc2f78262a7fe9887d71e6a69e0ee24654d9"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.1/agito-0.13.1-aarch64-apple-darwin.tar.gz"
+      sha256 "5040e009b24bf1ac52aa53b016a866d944838e511defd6de10fcd8f0fb66cfea"
     end
     on_intel do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.0/agito-0.13.0-x86_64-apple-darwin.tar.gz"
-      sha256 "bd0b3eb94986648b140a206d0fa56f7270a118cecf28aceec57527b7dce27af4"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.1/agito-0.13.1-x86_64-apple-darwin.tar.gz"
+      sha256 "3407a4f61aa8b66cb14f8f4d2bf36f060bb3fe1348abd5805293aa83dbef7498"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.0/agito-0.13.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "6e2ca90955b1607b1bf4edf07ac5ca156308a9fb8334239ba2d8e5879abe2bcb"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.1/agito-0.13.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "b96f2de9518111d1da166c63d1a50cb545f7e2bb8a9433bd27c59e39225138b9"
     end
     on_intel do
-      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.0/agito-0.13.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c9e84f414ab4bdc4792e4d913e33d23e71189cf377bba4d7613fd4ac7392bb25"
+      url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.13.1/agito-0.13.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "f92760e12e28bc0b9726c8b225b88b9a3ab0a66087d05ea96f14adaa2d5fa4e7"
     end
   end
 
