@@ -6,11 +6,11 @@ class Agito < Formula
   on_macos do
     on_arm do
       url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.14.0/agito-0.14.0-aarch64-apple-darwin.tar.gz"
-      sha256 "ef6a591b92d9ee9a29bce5e9cbab305972cf580cfd2609da5da5b3e48babccbd"
+      sha256 "000422b910f3e957b431a2d80ddd85a1f27163f2133db275b4eac61db84975af"
     end
     on_intel do
       url "https://github.com/getagito/homebrew-agito/releases/download/agito-v0.14.0/agito-0.14.0-x86_64-apple-darwin.tar.gz"
-      sha256 "3224a1fa76368fcbda5a80312cbe904775cc5d31e16af329466d5ade7444bd11"
+      sha256 "981ad4a4ce7aaf0893d638613a3e463d3572044ad64479b7d23e012c90fbc213"
     end
   end
 
