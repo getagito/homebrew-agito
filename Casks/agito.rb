@@ -1,6 +1,6 @@
 cask "agito" do
-  version "1.7,202612211720"
-  sha256 arm: "f69a6a769d18206abefdb45748b7f9560dd94c00a6a1761621b430be08083cac", intel: "ccb15b82a8a735634e1a45b44307e039c6999110c00c654436207b08e26360c5"
+  version "1.7,202612212340"
+  sha256 arm: "4d18236b75a46fc7316ff352c7d33db073abaa0a65a3b01b51c4f5c8c9918a66", intel: "e58f5db2866409fa140df1a6c24be0210b7e91b044aa938dfad664ef34de481a"
 
   arch arm: "arm64", intel: "x86_64"
   url "https://github.com/getagito/homebrew-agito/releases/download/agito-mac-v#{version.csv.first}-#{version.csv.second}/Agito-#{version.csv.first}-#{version.csv.second}-#{arch}.dmg"
